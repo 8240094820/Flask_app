@@ -1,0 +1,79 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+
+# ---- Virtual Environment ----
+venv/
+.env/
+.venv/
+env/
+ENV/
+
+# ---- IDEs ----
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ---- OS Files ----
+.DS_Store
+Thumbs.db
+
+# ---- Logs ----
+*.log
+*.out
+*.err
+
+# ---- Bytecode / Cache ----
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.db
+*.sqlite3
+
+# ---- Media / Uploads ----
+media/
+uploads/
+*.pdf
+*.jpg
+*.jpeg
+*.png
+
+# ---- Configs ----
+*.pem
+*.key
+*.crt
+*.cfg
+*.ini
+*.bak
+
+# ---- Environment Files ----
+.env
+.env.*
+*.env.local
+
+# ---- Database ----
+*.db
+*.sqlite
+
+# ---- Docker ----
+*.pid
+*.tar
+docker-compose.override.yml
+
+# ---- Unit Test Cache ----
+.coverage
+htmlcov/
+.pytest_cache/
+.tox/
+.cache/
+nosetests.xml
+junit.xml
+coverage.xml
+
+# ---- Temporary Files ----
+tmp/
+temp/
