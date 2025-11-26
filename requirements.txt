@@ -23,17 +23,17 @@ redis==5.0.1
 pillow>=9.5.0
 PyPDF2>=3.0.1
 pdf2image>=1.16.3
-easyocr>=1.7.2
+easyocr==1.7.2
 
 # --- Email ---
-smtplib-client==0.5.1
+Flask-Mail==0.10.0
 
 # --- Environment / Utilities ---
 python-dotenv==1.0.1
 pytz==2024.1
 
 # --- LLM Integrations ---
-ollama-python==0.5.3
+ollama-python==0.1.2
 google-generativeai==0.5.2
 
 # --- Testing ---
