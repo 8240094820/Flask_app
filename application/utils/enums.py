@@ -29,3 +29,10 @@ class DocClassification(str, Enum):
     WHO_UPLOADED = "uploaded_by"
     WHEN_UPLOADED = "uploaded_at"
     EXT = "file_extension"
+
+
+class LocationName(str, Enum):
+    CHENNAI = "chennai"
+    BANGALORE = "bangalore"
+    MUMBAI = "mumbai"
+    DELHI = "delhi"

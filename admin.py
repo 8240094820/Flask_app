@@ -7,8 +7,8 @@ from sqlalchemy.orm import Session
 from sqlalchemy.engine import Engine
 from application.models.documents import Documents
 from application.models.chats import ChatHistory
-from application.models.document_classifications import ClassifiedDocument 
-
+from application.models.document_classifications import ClassifiedDocument
+from application.models.v_trans_data import Vtrans
 from typing import Optional
 
 
@@ -22,6 +22,8 @@ with app.app_context():
     Documents.__table__.create(bind=engine, checkfirst=True)
     ChatHistory.__table__.create(bind=engine, checkfirst=True)
     ClassifiedDocument.__table__.create(bind=engine, checkfirst=True)
+    Vtrans.__table__.create(bind=engine, checkfirst=True)
+
 
     # Insert only 'Admin' Role if not exist
     admin_role: Optional[Role] = session.query(Role).filter_by(role_name='Admin').first()

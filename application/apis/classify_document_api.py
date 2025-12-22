@@ -19,12 +19,12 @@ from application.models.document_classifications import ClassifiedDocument, form
 from application.models.database import DB_SESSION
 from application.conf.config import get_config
 from application.utils.enums import DocClassification, SortOrder
-from application.utils.file_validators import validate_file_format, validate_file_size, validate_pdf_page_count, validate_file_RGB_image
+from application.utils.file_validators import validate_file_format, validate_file_size, validate_pdf_page_count, #validate_file_RGB_image
 # from application.services.classification_service import classify_document_with_llm
 from application.utils.utc_current_time_util import UTC_current_time, convert_datetime
 from application.llm_provider import LLMFactory
 from application.services.limiter_service import limiter
-from application.utils.image_quality_checker import check_image_quality
+# from application.utils.image_quality_checker import check_image_quality
 
 # from application.utils.llm_factory import LLMFactory
 
@@ -214,36 +214,36 @@ def list_classified_documents() -> Response:
 
 
 
-@CLASSIFY_API.route("/check_image_quality_demo", methods=["POST"])
-def check_image_quality_demo() -> Response:
-    """
-    Demo endpoint: Check uploaded image clarity and legibility using Pillow.
-    Does NOT connect to DB.
-    """
-    if "file" not in request.files:
-        abort(400, "No file uploaded for quality check.")
+# @CLASSIFY_API.route("/check_image_quality_demo", methods=["POST"])
+# def check_image_quality_demo() -> Response:
+#     """
+#     Demo endpoint: Check uploaded image clarity and legibility using Pillow.
+#     Does NOT connect to DB.
+#     """
+#     if "file" not in request.files:
+#         abort(400, "No file uploaded for quality check.")
 
-    file: FileStorage = request.files["file"]
+#     file: FileStorage = request.files["file"]
 
-    # Validate uploaded file format, size, and pages (you already have this logic)
-    try:
-        validate_file_format(file.filename)
-        validate_file_size(file)
-        validate_pdf_page_count(file)
-        validate_file_RGB_image(file)
-    except ValueError as ve:
-        abort(400, str(ve))
+#     # Validate uploaded file format, size, and pages (you already have this logic)
+#     try:
+#         validate_file_format(file.filename)
+#         validate_file_size(file)
+#         validate_pdf_page_count(file)
+#         validate_file_RGB_image(file)
+#     except ValueError as ve:
+#         abort(400, str(ve))
 
-    # Save file temporarily for analysis
-    ext: str = file.filename.rsplit(".", 1)[-1].lower()
-    temp_path: str = f"/tmp/{uuid.uuid4()}.{ext}"
-    os.makedirs("/tmp", exist_ok=True)
-    file.save(temp_path)
+#     # Save file temporarily for analysis
+#     ext: str = file.filename.rsplit(".", 1)[-1].lower()
+#     temp_path: str = f"/tmp/{uuid.uuid4()}.{ext}"
+#     os.makedirs("/tmp", exist_ok=True)
+#     file.save(temp_path)
 
-    # Analyze image quality
-    ok, message = check_image_quality(temp_path)
+#     # Analyze image quality
+#     ok, message = check_image_quality(temp_path)
 
-    if not ok:
-        return {"status": "error", "message": message}, 400
+#     if not ok:
+#         return {"status": "error", "message": message}, 400
 
-    return {"status": "success", "message": message}, 200
+#     return {"status": "success", "message": message}, 200

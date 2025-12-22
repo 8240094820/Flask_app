@@ -21,7 +21,7 @@ class ClassifiedDocument(MODEL):
     file_type: str = Column(String(50), nullable=False, index=True)
     uploaded_by: int = Column(Integer, nullable=False, index=True)
     uploaded_at: datetime = Column(DateTime, default=datetime.utcnow, nullable=False)
-    ocr_text: Optional[str] = Column(Text, nullable=True)   ##
+    ocr_text: Optional[str] = Column(Text, nullable=True)  
     category: str = Column(String(100), nullable=False, index=True)
 
 

@@ -18,6 +18,7 @@ class Config:
     DEBUG: bool = os.getenv('DEBUG') == '1'
     MEDIA_UPLOAD_FOLDER: str = os.getenv("MEDIA_UPLOAD_FOLDER", "./media")
     DOCUMENT_UPLOAD_SUBFOLDER: str = os.getenv("DOCUMENT_UPLOAD_SUBFOLDER", "./uploads")
+    V_TRANS_UPLOAD_SUBFOLDER: str = os.getenv("V_TRANS_UPLOAD_SUBFOLDER", "./v_trans_uploads")
     GEMINI_API_KEY: str = os.getenv("GEMINI_API_KEY", "")
     CATEGORIES: List[str] = os.getenv("CATEGORIES", "PAN Card,Aadhaar Card,Driving Licence,Passport,Voter ID").lower().split(",")
     LLM_PROVIDER: str = os.getenv("LLM_PROVIDER", "local_llm").lower()

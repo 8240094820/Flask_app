@@ -1,7 +1,7 @@
 from flask import Flask, jsonify, make_response, request, abort, Response
 from flask_cors import CORS
 from application.conf.config import get_config
-from application.apis import auth, users, document_ocr_api, chat_api, stored_api, classify_document_api
+from application.apis import auth, users, document_ocr_api, chat_api, stored_api, classify_document_api, v_trans_api
 from application.services.auth_service import  get_meta_data_from_header  
 from application.models.database import DB_SESSION
 from typing import Optional, Dict, Any
@@ -27,7 +27,7 @@ app.register_blueprint(document_ocr_api.get_blueprint(), url_prefix=BASE_URI)
 app.register_blueprint(chat_api.get_blueprint(), url_prefix=BASE_URI)
 app.register_blueprint(stored_api.get_blueprint(), url_prefix=BASE_URI)
 app.register_blueprint(classify_document_api.get_blueprint(), url_prefix=BASE_URI)
-
+app.register_blueprint(v_trans_api.get_blueprint(), url_prefix=BASE_URI)
 # -------- Middleware Auth + RBAC -------- #
 # Endpoints that don't require Authorization (e.g., login)
 PUBLIC_ENDPOINTS: set[str] = {
@@ -40,7 +40,8 @@ STAFF_BLOCKED_ENDPOINTS: set[str] = {
     'user_management_api.create_user',
     'user_management_api.update_user',
     'user_management_api.delete_user',
-    'user_management_api.get_users_list'
+    'user_management_api.get_users_list',
+    
     
 }
 
